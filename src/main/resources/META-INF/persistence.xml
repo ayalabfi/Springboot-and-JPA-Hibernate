@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd" version="2.1">
+
+    <!-- Qual será o nome da persistence e o tipo de transação (O nome deve ser informado ao criar a EntityManagerFactory) -->
+    <persistence-unit name="exemplo-jpa" transaction-type="RESOURCE_LOCAL">
+        <properties>
+            <!-- Caminho para o banco de dados -->
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/aulajpa?useSSL=FALSE&amp;serverTimezone=UTC"/>
+            <!-- Indica qual driver JDBC deve ser usado para a conexão com o banco de dados -->
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <!-- Indica qual o usuário do banco de dados -->
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <!-- Indica qual a senha do banco de dados -->
+            <property name="javax.persistence.jdbc.password" value=""/>
+            <!-- Indica qual ação será feita no banco (update | create) -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <!-- Indica qual versão do banco de dados está sendo utilizado -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+        </properties>
+    </persistence-unit>
+</persistence>

@@ -1,0 +1,54 @@
+- JPA:
+1 - Java Persistence API (JPA) é a especificação padrão da plataforma Java EE (pacote javax.persistence) para
+mapeamento objeto-relacional e persistência de dados
+2 - JPA é apenas uma especificação (JSR 338):
+http://download.oracle.com/otn-pub/jcp/persistence-2_1-fr-eval-spec/JavaPersistence.pdf;
+3 - Para trabalhar com JPA é preciso incluir no projeto uma implementação da API (ex.: Hibernate);
+4 - É a biblioteca padrão de persistência de dados no Java baseado no principio do mapeamento objeto-relacional.
+
+- Hibernate: É uma das implementações da especificação acima, é a implementação mais popular.
+
+Aqruitetura em ordem de uma aplicação que utiliza JPA:
+
+1 - Sua aplicação: Contem objetos persistentes;
+2 - JPA: Possui arquivos de configuração e mapeamentos;
+3 - Banco de dados.
+
+- Instalações necessárias:
+1 - Postman;
+2 - STS (Opcional).
+
+- Problemas:
+1 - Por vários anos, a maior dificuldade de se usar a abordagem orientada a objetos é a comunicação com o banco de dados relacional;
+2 - Contexto de persistência (objetos que estão ou não atrelados a uma conexão em um dado momento);
+3 - Mapa de identidade (cache de objetos já carregados);
+4 - Carregamento tardio (lazy loading);
+5 - Outros.
+
+- Principais classes:
+1 - EntityManager: Um objeto EntityManager encapsula uma conexão com a base de dados e serve para efetuar operações de acesso a dados
+(inserção, remoção, deleção, atualização) em entidades (clientes, produtos, pedidos, etc.) por ela monitoradas em um mesmo contexto de
+persistência.
+1.1 - Escopo: Tipicamente mantem-se uma instância única de EntityManager para cada thread do sistema (no caso de aplicações web, para cada
+requisição do sistema).
+1.2 - Doc.: https://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html
+2 - EntityManagerFactory: Um objeto EntityManagerFactory é utilizado para instanciar objetos EntityManager;
+2.1 - Escopo: Tipicamente mantem-se uma instância única de EntityManagerFactory para toda aplicação;
+2.2 - Doc.: https://docs.oracle.com/javaee/7/api/javax/persistence/EntityManagerFactory.html
+
+- Anotações:
+1 - @Entity: Indica que a classe é uma entidade de domínio que corresponde a uma tabela;
+2 - @Id: Indica que aquele atributo corresponde a chave primária da tabela;
+3 - @GeneratedValue: Indica que o valor será gerado automáticamente pelo banco de dados;
+4 - @Column(var="text"): Indica qual será o nome da coluna, caso você não queira que a coluna tenha o nome da variavel;
+5 - @Table(name = "nome"): Faz com que a tabela criada seja diferente da classe, util para caso a classe comece com letra maiúscula.
+
+- Funções do EntityManager:
+1 - getTransaction.begin(); - Você indica que está iniciando uma nova transação, sendo ela, inserção, deleção, atualização, busca ou consulta JPQL;
+2 - getTransaction.commit(); - Envia para o banco de dados as atualizações que foram feitas entre o begin e o commit;
+3 - persist(); - Insere um novo objeto na tabela;
+4 - find(); - Busca um ou mais objetos na tabela;
+5 - merge(); - Atualiza um objeto na tabela;
+6 - remove(); - Remove um objeto da tabela;
+7 - createQuery(); - Faz uma consulta JPQL na tabela;
+8 - close(); - Fecha o EntityManager.
