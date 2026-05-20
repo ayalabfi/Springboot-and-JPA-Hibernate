@@ -46,6 +46,7 @@ requisição do sistema).
 - Funções do EntityManager:
 1 - getTransaction.begin(); - Você indica que está iniciando uma nova transação, sendo ela, inserção, deleção, atualização, busca ou consulta JPQL;
 2 - getTransaction.commit(); - Envia para o banco de dados as atualizações que foram feitas entre o begin e o commit;
+Obs. das funções listadas 3, 5 e 6: para essas funções, é necessário uma transação (funções 1 e 2).
 3 - persist(); - Insere um novo objeto na tabela;
 4 - find(); - Busca um ou mais objetos na tabela;
 5 - merge(); - Atualiza um objeto na tabela;

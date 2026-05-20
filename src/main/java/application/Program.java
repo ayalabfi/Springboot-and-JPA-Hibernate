@@ -15,10 +15,11 @@ public class Program {
         // a "emf" (EntityManagerFactory) criou um gerenciador de entidades "em" (EntityManager)
         EntityManager em = emf.createEntityManager();
 
-        Person p1 = em.find(Person.class, 2);
+        Person p = em.find(Person.class,2);
 
-        System.out.println(p1);
-
+        em.getTransaction().begin();
+        em.remove(p);
+        em.getTransaction().commit();
         System.out.println("Successfully");
     }
 }
