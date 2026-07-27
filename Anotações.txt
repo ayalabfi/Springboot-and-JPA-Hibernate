@@ -8,7 +8,7 @@ http://download.oracle.com/otn-pub/jcp/persistence-2_1-fr-eval-spec/JavaPersiste
 
 - Hibernate: É uma das implementações da especificação acima, é a implementação mais popular.
 
-Aqruitetura em ordem de uma aplicação que utiliza JPA:
+Arquitetura em ordem de uma aplicação que utiliza JPA:
 
 1 - Sua aplicação: Contem objetos persistentes;
 2 - JPA: Possui arquivos de configuração e mapeamentos;
@@ -53,3 +53,5 @@ Obs. das funções listadas 3, 5 e 6: para essas funções, é necessário uma t
 6 - remove(); - Remove um objeto da tabela;
 7 - createQuery(); - Faz uma consulta JPQL na tabela;
 8 - close(); - Fecha o EntityManager.
+
+- CRUD: Create, Retrieve, Update, Delete.
